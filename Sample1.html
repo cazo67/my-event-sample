@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Championship Event 2025</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .event-date {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .event-location {
+            font-size: 1rem;
+            color: #888;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.95);
+            margin-bottom: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .section-header {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px 30px;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .section-content {
+            padding: 30px;
+        }
+
+        .event-item {
+            display: grid;
+            grid-template-columns: 120px 1fr 200px;
+            gap: 20px;
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            align-items: center;
+            transition: background-color 0.3s ease;
+        }
+
+        .event-item:hover {
+            background-color: #f8f9ff;
+        }
+
+        .event-item:last-child {
+            border-bottom: none;
+        }
+
+        .event-time {
+            font-weight: 600;
+            color: #667eea;
+            font-size: 1rem;
+            text-align: center;
+            background: #f0f4ff;
+            padding: 8px 12px;
+            border-radius: 8px;
+        }
+
+        .event-details h3 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .event-details p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .event-status {
+            text-align: center;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .status-upcoming {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .status-ongoing {
+            background: #fff3e0;
+            color: #f57c00;
+        }
+
+        .status-completed {
+            background: #e8f5e8;
+            color: #388e3c;
+        }
+
+        .winner-item {
+            display: grid;
+            grid-template-columns: 80px 1fr 120px 100px;
+            gap: 20px;
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            align-items: center;
+            transition: transform 0.3s ease;
+        }
+
+        .winner-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .winner-item:last-child {
+            border-bottom: none;
+        }
+
+        .rank {
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .rank-1 { color: #ffd700; }
+        .rank-2 { color: #c0c0c0; }
+        .rank-3 { color: #cd7f32; }
+        .rank-other { color: #667eea; }
+
+        .participant-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #333;
+        }
+
+        .event-name {
+            font-size: 0.9rem;
+            color: #666;
+            font-style: italic;
+        }
+
+        .score {
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #667eea;
+        }
+
+        .admin-panel {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .admin-controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        input, select, button {
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.2s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+        }
+
+        .trophy {
+            font-size: 1.2rem;
+            margin-right: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .event-item {
+                grid-template-columns: 1fr;
+                gap: 10px;
+                text-align: center;
+            }
+
+            .winner-item {
+                grid-template-columns: 1fr;
+                gap: 10px;
+                text-align: center;
+            }
+
+            .section-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Championship Event 2025</h1>
+            <div class="event-date">August 16, 2025</div>
+            <div class="event-location">Convention Center, Main Hall</div>
+        </header>
+
+        <!-- Event Schedule Section -->
+        <div class="section">
+            <div class="section-header">
+                📅 Event Schedule
+            </div>
+            <div class="section-content" id="eventSchedule">
+                <div class="event-item">
+                    <div class="event-time">09:00 AM</div>
+                    <div class="event-details">
+                        <h3>Opening Ceremony</h3>
+                        <p>Welcome address and event overview</p>
+                    </div>
+                    <div class="event-status status-completed">Completed</div>
+                </div>
+                <div class="event-item">
+                    <div class="event-time">10:00 AM</div>
+                    <div class="event-details">
+                        <h3>Quiz Competition</h3>
+                        <p>General knowledge quiz with multiple rounds</p>
+                    </div>
+                    <div class="event-status status-completed">Completed</div>
+                </div>
+                <div class="event-item">
+                    <div class="event-time">12:00 PM</div>
+                    <div class="event-details">
+                        <h3>Chess Tournament</h3>
+                        <p>Individual chess matches, elimination format</p>
+                    </div>
+                    <div class="event-status status-ongoing">Ongoing</div>
+                </div>
+                <div class="event-item">
+                    <div class="event-time">02:30 PM</div>
+                    <div class="event-details">
+                        <h3>Debate Competition</h3>
+                        <p>Team-based debates on current topics</p>
+                    </div>
+                    <div class="event-status status-upcoming">Upcoming</div>
+                </div>
+                <div class="event-item">
+                    <div class="event-time">04:00 PM</div>
+                    <div class="event-details">
+                        <h3>Art Contest</h3>
+                        <p>Creative art competition with live judging</p>
+                    </div>
+                    <div class="event-status status-upcoming">Upcoming</div>
+                </div>
+                <div class="event-item">
+                    <div class="event-time">05:30 PM</div>
+                    <div class="event-details">
+                        <h3>Closing Ceremony</h3>
+                        <p>Prize distribution and closing remarks</p>
+                    </div>
+                    <div class="event-status status-upcoming">Upcoming</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Winners Tally Section -->
+        <div class="section">
+            <div class="section-header">
+                🏆 Winners Tally
+            </div>
+            <div class="section-content" id="winnersTally">
+                <div class="winner-item">
+                    <div class="rank rank-1">🥇 1st</div>
+                    <div>
+                        <div class="participant-name">Team Alpha</div>
+                        <div class="event-name">Quiz Competition</div>
+                    </div>
+                    <div class="score">95 pts</div>
+                </div>
+                <div class="winner-item">
+                    <div class="rank rank-2">🥈 2nd</div>
+                    <div>
+                        <div class="participant-name">Team Beta</div>
+                        <div class="event-name">Quiz Competition</div>
+                    </div>
+                    <div class="score">87 pts</div>
+                </div>
+                <div class="winner-item">
+                    <div class="rank rank-3">🥉 3rd</div>
+                    <div>
+                        <div class="participant-name">Team Gamma</div>
+                        <div class="event-name">Quiz Competition</div>
+                    </div>
+                    <div class="score">82 pts</div>
+                </div>
+                <div class="winner-item">
+                    <div class="rank rank-1">🥇 1st</div>
+                    <div>
+                        <div class="participant-name">Alex Johnson</div>
+                        <div class="event-name">Chess Tournament</div>
+                    </div>
+                    <div class="score">6/6 wins</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Panel for Live Updates -->
+        <div class="section">
+            <div class="section-header">
+                ⚙️ Admin Panel (Live Updates)
+            </div>
+            <div class="section-content">
+                <div class="admin-panel">
+                    <h3>Add New Winner</h3>
+                    <div class="admin-controls">
+                        <input type="text" id="participantName" placeholder="Participant/Team Name">
+                        <input type="text" id="eventName" placeholder="Event Name">
+                        <select id="rank">
+                            <option value="1">1st Place</option>
+                            <option value="2">2nd Place</option>
+                            <option value="3">3rd Place</option>
+                            <option value="4">4th Place</option>
+                            <option value="5">5th Place</option>
+                        </select>
+                        <input type="text" id="score" placeholder="Score/Points">
+                        <button onclick="addWinner()">Add Winner</button>
+                        <button onclick="clearAll()">Clear All Results</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Store winners data
+        let winnersData = [
+            { name: "Team Alpha", event: "Quiz Competition", rank: 1, score: "95 pts" },
+            { name: "Team Beta", event: "Quiz Competition", rank: 2, score: "87 pts" },
+            { name: "Team Gamma", event: "Quiz Competition", rank: 3, score: "82 pts" },
+            { name: "Alex Johnson", event: "Chess Tournament", rank: 1, score: "6/6 wins" }
+        ];
+
+        function getRankDisplay(rank) {
+            const rankings = {
+                1: { emoji: "🥇", text: "1st", class: "rank-1" },
+                2: { emoji: "🥈", text: "2nd", class: "rank-2" },
+                3: { emoji: "🥉", text: "3rd", class: "rank-3" },
+            };
+            
+            if (rankings[rank]) {
+                return rankings[rank];
+            }
+            return { emoji: "🏅", text: `${rank}th`, class: "rank-other" };
+        }
+
+        function renderWinners() {
+            const tallyContainer = document.getElementById('winnersTally');
+            
+            if (winnersData.length === 0) {
+                tallyContainer.innerHTML = '<p style="text-align: center; color: #666; font-style: italic;">No winners announced yet. Results will appear here as events are completed.</p>';
+                return;
+            }
+
+            // Sort by event name, then by rank
+            const sortedWinners = [...winnersData].sort((a, b) => {
+                if (a.event !== b.event) {
+                    return a.event.localeCompare(b.event);
+                }
+                return a.rank - b.rank;
+            });
+
+            tallyContainer.innerHTML = sortedWinners.map(winner => {
+                const rankInfo = getRankDisplay(winner.rank);
+                return `
+                    <div class="winner-item">
+                        <div class="rank ${rankInfo.class}">${rankInfo.emoji} ${rankInfo.text}</div>
+                        <div>
+                            <div class="participant-name">${winner.name}</div>
+                            <div class="event-name">${winner.event}</div>
+                        </div>
+                        <div class="score">${winner.score}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function addWinner() {
+            const name = document.getElementById('participantName').value.trim();
+            const event = document.getElementById('eventName').value.trim();
+            const rank = parseInt(document.getElementById('rank').value);
+            const score = document.getElementById('score').value.trim();
+
+            if (!name || !event || !score) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            winnersData.push({ name, event, rank, score });
+            
+            // Clear form
+            document.getElementById('participantName').value = '';
+            document.getElementById('eventName').value = '';
+            document.getElementById('score').value = '';
+            document.getElementById('rank').value = '1';
+
+            renderWinners();
+        }
+
+        function clearAll() {
+            if (confirm('Are you sure you want to clear all results?')) {
+                winnersData = [];
+                renderWinners();
+            }
+        }
+
+        // Allow Enter key to add winner
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && (
+                document.getElementById('participantName') === document.activeElement ||
+                document.getElementById('eventName') === document.activeElement ||
+                document.getElementById('score') === document.activeElement
+            )) {
+                addWinner();
+            }
+        });
+
+        // Auto-update time display
+        function updateTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString();
+            document.title = `Championship Event 2025 - ${timeString}`;
+        }
+
+        setInterval(updateTime, 1000);
+
+        // Initialize
+        renderWinners();
+    </script>
+</body>
+</html>
